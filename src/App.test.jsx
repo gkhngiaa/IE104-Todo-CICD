@@ -78,3 +78,15 @@ it('đếm ký tự đã cắt khoảng trắng và đặt lại sau khi thêm',
   await user.click(button('Thêm'))
   expect(screen.getByText('0/100')).toBeVisible()
 })
+
+it('tiến độ tính theo tất cả công việc kể cả khi đang lọc', async () => {
+  const { add, user, button } = openApp()
+  expect(screen.queryByRole('progressbar')).not.toBeInTheDocument()
+  await add('A')
+  await add('B')
+  await user.click(screen.getByRole('checkbox', { name: 'A' }))
+  await user.click(button('Chưa xong'))
+  expect(screen.getByText('Đã xong 1/2')).toBeVisible()
+  expect(screen.getByRole('progressbar')).toHaveAttribute('value', '1')
+  expect(screen.getByRole('progressbar')).toHaveAttribute('max', '2')
+})

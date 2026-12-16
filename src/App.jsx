@@ -47,6 +47,12 @@ export default function App() {
         <h1>Danh sách công việc</h1>
         <p className="remaining" aria-live="polite">Còn {remaining} việc</p>
       </header>
+      {tasks.length > 0 && (
+        <div className="progress">
+          <progress value={tasks.length - remaining} max={tasks.length} aria-label="Tiến độ" />
+          <span>Đã xong {tasks.length - remaining}/{tasks.length}</span>
+        </div>
+      )}
       <section className="sheet" aria-label="Quản lý công việc">
         <form onSubmit={handleSubmit}>
           <div className="label-row">
