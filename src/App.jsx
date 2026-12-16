@@ -23,6 +23,10 @@ export default function App() {
 
   useEffect(() => { saveTasks(tasks) }, [tasks])
 
+  useEffect(() => {
+    document.title = `Việc của tôi (${remaining}) | Gọn`
+  }, [remaining])
+
   function handleSubmit(event) {
     event.preventDefault()
     try {
@@ -44,7 +48,7 @@ export default function App() {
         <time>{today}</time>
       </div>
       <header>
-        <h1>Danh sách công việc</h1>
+        <h1>Việc của tôi</h1>
         <p className="remaining" aria-live="polite">Còn {remaining} việc</p>
       </header>
       {tasks.length > 0 && (

@@ -46,3 +46,12 @@ test('từ chối tên trống, nhận phím Enter và lưu thao tác xóa', asy
   await page.reload()
   await expect(page.getByRole('checkbox')).toHaveCount(0)
 })
+
+test('tiêu đề trang và số việc còn lại trên tab thay đổi đúng', async ({ page }) => {
+  await expect(page.getByRole('heading', { name: 'Việc của tôi' })).toBeVisible()
+  await expect(page).toHaveTitle('Việc của tôi (0) | Gọn')
+  await add(page, 'Kiểm tra Preview')
+  await expect(page).toHaveTitle('Việc của tôi (1) | Gọn')
+  await page.getByRole('checkbox', { name: 'Kiểm tra Preview' }).check()
+  await expect(page).toHaveTitle('Việc của tôi (0) | Gọn')
+})
