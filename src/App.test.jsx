@@ -70,3 +70,11 @@ it('nạp đúng dữ liệu từ khóa todos', () => {
   openApp()
   expect(screen.getByRole('checkbox', { name: 'Học bài' })).toBeChecked()
 })
+
+it('đếm ký tự đã cắt khoảng trắng và đặt lại sau khi thêm', async () => {
+  const { user, input, button } = openApp()
+  await user.type(input, '  UIT  ')
+  expect(screen.getByText('3/100')).toBeVisible()
+  await user.click(button('Thêm'))
+  expect(screen.getByText('0/100')).toBeVisible()
+})

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { countRemaining, createTask, filterTasks, removeTask, toggleTask } from './lib/todo'
+import { MAX_LENGTH, countRemaining, createTask, filterTasks, removeTask, toggleTask } from './lib/todo'
 import { loadTasks, saveTasks } from './lib/storage'
 
 const filters = { all: 'Tất cả', active: 'Chưa xong', done: 'Đã xong' }
@@ -51,6 +51,9 @@ export default function App() {
         <form onSubmit={handleSubmit}>
           <div className="label-row">
             <label htmlFor="title">Tên công việc</label>
+            <span className="length" data-over={title.trim().length > MAX_LENGTH}>
+              {title.trim().length}/{MAX_LENGTH}
+            </span>
           </div>
           <div className="entry">
             <input id="title" ref={input} value={title} autoComplete="off"
