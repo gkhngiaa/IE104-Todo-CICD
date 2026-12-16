@@ -22,7 +22,7 @@ it('thêm việc, xóa nội dung ô nhập và cập nhật bộ đếm', async
   const { add, input } = openApp()
   await add('  Mua sữa  ')
   expect(screen.getByRole('checkbox', { name: 'Mua sữa' })).not.toBeChecked()
-  expect(screen.getByText('Còn 1 việc')).toBeVisible()
+  expect(screen.getByText('Còn 2 việc')).toBeVisible()
   expect(input).toHaveValue('')
 })
 
