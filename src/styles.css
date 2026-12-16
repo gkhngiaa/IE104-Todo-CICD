@@ -64,3 +64,6 @@ footer { margin-top: 23px; text-align: center; font-size: 13px; }
   time { font-size: 13px; }
   .empty { padding: 32px 0; font-size: 14px; }
 }
+
+.length { font-size: 13px; font-weight: 500; color: var(--muted); }
+.length[data-over=true] { color: #a62929; font-weight: 700; }
