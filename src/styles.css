@@ -67,3 +67,9 @@ footer { margin-top: 23px; text-align: center; font-size: 13px; }
 
 .length { font-size: 13px; font-weight: 500; color: var(--muted); }
 .length[data-over=true] { color: #a62929; font-weight: 700; }
+
+.progress { display: flex; align-items: center; gap: 16px; margin: -4px 2px 22px; font-size: 14px; color: var(--muted); }
+.progress progress { flex: 1; min-width: 0; height: 10px; border: 0; border-radius: 8px; overflow: hidden; background: #d9e4d9; accent-color: var(--green); }
+.progress progress::-webkit-progress-bar { background: #d9e4d9; }
+.progress progress::-webkit-progress-value { background: var(--green); border-radius: 8px; }
+.progress progress::-moz-progress-bar { background: var(--green); }
